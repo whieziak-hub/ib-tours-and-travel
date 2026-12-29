@@ -1,0 +1,95 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+site_url: https://YOUR-SITE-NAME.netlify.app
+display_url: https://YOUR-SITE-NAME.netlify.app
+logo_url: ""
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "pages"
+    label: "Website Content"
+    files:
+      - name: "homepage"
+        label: "Homepage Sections"
+        file: "content/homepage.json"
+        format: "json"
+        fields:
+          - label: "Hero Slides"
+            name: "hero"
+            widget: "list"
+            max: 2
+            summary: "{{fields.heading}}"
+            fields:
+              - {label: "Small Heading", name: "eyebrow", widget: "string"}
+              - {label: "Main Heading", name: "heading", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Background Image", name: "image", widget: "image"}
+              - {label: "Button Text", name: "button_text", widget: "string", default: "Enquire Now"}
+          - label: "About Us Card"
+            name: "about"
+            widget: "object"
+            fields:
+              - {label: "Small Heading", name: "eyebrow", widget: "string"}
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Photo", name: "image", widget: "image"}
+              - {label: "Years", name: "years", widget: "string"}
+              - {label: "Years Label", name: "years_label", widget: "string"}
+              - {label: "Travellers", name: "travellers", widget: "string"}
+              - {label: "Travellers Label", name: "travellers_label", widget: "string"}
+          - label: "Services Cards"
+            name: "services"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Icon SVG Path", name: "icon_path", widget: "string", required: false}
+          - label: "Tour Package Cards"
+            name: "packages"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.price}}"
+            fields:
+              - {label: "Package Name", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Price", name: "price", widget: "string"}
+              - {label: "Price Note", name: "price_note", widget: "string", required: false}
+              - {label: "Category", name: "category", widget: "select", options: ["Badagry", "Cotonou", "Nigeria", "Other"]}
+              - {label: "Card Emoji", name: "emoji", widget: "string", required: false}
+              - {label: "Package Photo", name: "image", widget: "image", required: false}
+              - {label: "Button Text", name: "button_text", widget: "string", default: "Enquire Now"}
+              - {label: "WhatsApp Enquiry Message", name: "whatsapp_message", widget: "text"}
+          - label: "Gallery Photos"
+            name: "gallery"
+            widget: "list"
+            summary: "{{fields.caption}}"
+            fields:
+              - {label: "Photo", name: "image", widget: "image"}
+              - {label: "Image Description (Alt Text)", name: "alt", widget: "string"}
+              - {label: "Caption", name: "caption", widget: "string"}
+          - label: "Blog Section Heading"
+            name: "blog_intro"
+            widget: "object"
+            fields:
+              - {label: "Small Heading", name: "eyebrow", widget: "string"}
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+  - name: "blog"
+    label: "Blog Articles"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Article Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Featured Image", name: "thumbnail", widget: "image"}
+      - {label: "Short Summary", name: "description", widget: "text"}
+      - {label: "Article Content", name: "body", widget: "markdown"}
