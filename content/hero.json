@@ -1,0 +1,19 @@
+{
+  "button_label": "Enquire Now",
+  "button_link": "#contact",
+  "trust_line": "★★★★★ 4.9 Rated  |  5,000+ Happy Travellers  |  24/7 WhatsApp Support",
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1643158582608-cd155589c6dd?auto=format&fit=crop&w=1920&q=80",
+      "eyebrow": "IB Tours and Travels — Lagos, Nigeria",
+      "heading": "We Bring Your Travel Dreams To Life",
+      "text": "For 8+ years, we've welcomed groups of every size — meetings, executive retreats, family reunions, destination weddings, school tours and luxury getaways. We handle tours, hotel reservations, meals and transport for you."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
+      "eyebrow": "Luxury Getaways",
+      "heading": "Luxury Tours, Perfectly Planned",
+      "text": "From beachfront resorts to curated city breaks, we build itineraries around how you actually want to spend your time off."
+    }
+  ]
+}

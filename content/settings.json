@@ -1,0 +1,59 @@
+{
+  "business_name": "IB TOURS AND TRAVELS",
+  "legal_name": "IB Tours and Travels Ltd",
+  "tagline": "Your passport to unforgettable moments",
+  "seo_title": "IB Tours and Travels Ltd — Lagos, Nigeria",
+  "seo_description": "IB Tours and Travels Ltd — guided tour packages and hotel reservations across Nigeria and beyond. Badagry heritage tours from ₦20,000.",
+  "area": "Ajido, Badagry, Lagos",
+  "hours": "Mon–Fri 8am–7pm, Sat 8am–5pm",
+  "phone": "0814 031 9749",
+  "phone2": "0905 248 9946",
+  "whatsapp": "2348140319749",
+  "email": "gibsonakerele@gmail.com",
+  "address": "15 Ilaroko Compound, Ajido, Badagry, Lagos State",
+  "about": {
+    "image": "/images/founder.jpg",
+    "image_alt": "Ibrahim Akerele, CEO of IB Tours and Travels, on a group tour",
+    "title": "Run by a traveller, for travellers",
+    "text": "IB Tours and Travels Ltd is led by Ibrahim Akerele, a Lagos-based travel consultant with 8+ years planning heritage tours and hotel stays for individuals, couples, families and corporate groups.",
+    "stats": [
+      {
+        "value": "8+",
+        "label": "Years in business"
+      },
+      {
+        "value": "5,000+",
+        "label": "Travellers served"
+      }
+    ]
+  },
+  "social_intro": "Trip photos, new packages and traveller stories, posted weekly.",
+  "socials": [
+    {
+      "platform": "instagram",
+      "handle": "@ibrahimakerele716",
+      "url": "https://instagram.com/ibrahimakerele716"
+    },
+    {
+      "platform": "instagram",
+      "handle": "@akerelegibson",
+      "url": "https://instagram.com/akerelegibson"
+    },
+    {
+      "platform": "facebook",
+      "handle": "IB Tours and Travels",
+      "url": "https://facebook.com/ibtoursandtravels"
+    },
+    {
+      "platform": "x",
+      "handle": "@ibtoursandtravels",
+      "url": "https://x.com/ibtoursandtravels"
+    },
+    {
+      "platform": "tiktok",
+      "handle": "@ibtoursandtravels",
+      "url": "https://tiktok.com/@ibtoursandtravels"
+    }
+  ],
+  "footer_text": "Guided tours and hotel reservations — planned end to end for individuals, couples and groups across Nigeria and beyond."
+}

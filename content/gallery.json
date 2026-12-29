@@ -1,0 +1,23 @@
+{
+  "title": "Moments from the road",
+  "intro": "A look at past tours. Fresh traveller photos are added every month.",
+  "preview_count": 4,
+  "items": [
+    {
+      "image": "/images/founder.jpg",
+      "caption": "IB Tours — Founder"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1643158582608-cd155589c6dd?auto=format&fit=crop&w=900&q=80",
+      "caption": "Group travel"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80",
+      "caption": "Resort stays"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1609248189197-eb894d4283a1?auto=format&fit=crop&w=900&q=80",
+      "caption": "Fly in comfort"
+    }
+  ]
+}

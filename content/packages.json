@@ -1,0 +1,175 @@
+{
+  "title": "Tour packages",
+  "intro": "Heritage beaches, guided history tours and cross-border day trips. Tap any package for the full itinerary, price breakdown and what's included.",
+  "default_filter": "Badagry",
+  "packages": [
+    {
+      "name": "Badagry Heritage & Beach Tour",
+      "region": "Badagry",
+      "image": "",
+      "emoji": "🏖️",
+      "sample": false,
+      "summary": "No private car — meet on-site. Beach, Slave Route & Heritage Museum.",
+      "price": 20000,
+      "child_price": 10000,
+      "duration": "Full day (approx. 8am–5pm)",
+      "group": "Individuals, couples & groups",
+      "meeting_point": "15 Ilaroko Compound, Ajido, Badagry",
+      "itinerary": [
+        {
+          "time": "8:00 AM",
+          "activity": "Meet your guide at Ilaroko Compound, Ajido, Badagry for a welcome briefing."
+        },
+        {
+          "time": "9:00 AM",
+          "activity": "Walk the historic Slave Route and visit key heritage landmarks."
+        },
+        {
+          "time": "11:00 AM",
+          "activity": "Guided tour of the Badagry Heritage Museum."
+        },
+        {
+          "time": "1:00 PM",
+          "activity": "Free time to relax at Badagry Beach under the coconut and palm trees."
+        },
+        {
+          "time": "4:00 PM",
+          "activity": "Wrap-up and group photos before departure."
+        }
+      ],
+      "included": [
+        "Professional guide for the full day",
+        "Entry to Slave Route & Heritage Museum",
+        "Guided cultural & sightseeing commentary"
+      ],
+      "excluded": [
+        "Private car / transport to and from Badagry",
+        "Meals and drinks",
+        "Personal souvenirs"
+      ]
+    },
+    {
+      "name": "Badagry Heritage Tour (Private Car)",
+      "region": "Badagry",
+      "image": "",
+      "emoji": "🚐",
+      "sample": true,
+      "summary": "Same Badagry heritage route, with door-to-door private transport included.",
+      "price": 35000,
+      "child_price": 20000,
+      "duration": "Full day",
+      "group": "Individuals, couples & groups",
+      "meeting_point": "Pickup at your location in Lagos",
+      "itinerary": [
+        {
+          "time": "7:30 AM",
+          "activity": "Private car pickup at your Lagos address."
+        },
+        {
+          "time": "9:00 AM",
+          "activity": "Arrive Badagry — Slave Route & Heritage Sites walking tour."
+        },
+        {
+          "time": "11:30 AM",
+          "activity": "Badagry Heritage Museum guided visit."
+        },
+        {
+          "time": "1:00 PM",
+          "activity": "Relax at Badagry Beach, lunch on your own."
+        },
+        {
+          "time": "4:30 PM",
+          "activity": "Private car drop-off back in Lagos."
+        }
+      ],
+      "included": [
+        "Return private car from Lagos",
+        "Professional guide",
+        "Entry to Slave Route & Heritage Museum"
+      ],
+      "excluded": [
+        "Meals and drinks",
+        "Personal souvenirs"
+      ]
+    },
+    {
+      "name": "Cotonou Day Trip (Benin Republic)",
+      "region": "Cotonou",
+      "image": "",
+      "emoji": "🚌",
+      "sample": true,
+      "summary": "Cross-border day trip covering Cotonou's markets, beaches and city highlights.",
+      "price": 45000,
+      "child_price": 25000,
+      "duration": "Full day, border crossing included",
+      "group": "Individuals & groups (valid ID/passport required)",
+      "meeting_point": "Seme Border, Lagos side",
+      "itinerary": [
+        {
+          "time": "6:00 AM",
+          "activity": "Meet at Seme Border for document check and crossing assistance."
+        },
+        {
+          "time": "8:00 AM",
+          "activity": "Arrive Cotonou — guided city tour and local market visit."
+        },
+        {
+          "time": "12:00 PM",
+          "activity": "Lunch break (on your own) and beachfront free time."
+        },
+        {
+          "time": "3:00 PM",
+          "activity": "Return border crossing assistance back into Nigeria."
+        }
+      ],
+      "included": [
+        "Border crossing guidance",
+        "English/French-speaking guide",
+        "City tour in Cotonou"
+      ],
+      "excluded": [
+        "Transport from your city to Seme Border",
+        "Meals and drinks",
+        "Visa or border fees, if applicable"
+      ]
+    },
+    {
+      "name": "Cotonou Shopping & Border Experience",
+      "region": "Cotonou",
+      "image": "",
+      "emoji": "🛍️",
+      "sample": true,
+      "summary": "A shopping-focused trip to Cotonou's markets and malls, with border support.",
+      "price": 40000,
+      "duration": "Full day",
+      "group": "Individuals & small groups",
+      "meeting_point": "Seme Border, Lagos side",
+      "itinerary": [
+        {
+          "time": "6:30 AM",
+          "activity": "Meet at Seme Border for crossing assistance."
+        },
+        {
+          "time": "8:30 AM",
+          "activity": "Guided visit to Cotonou's main shopping markets."
+        },
+        {
+          "time": "1:00 PM",
+          "activity": "Free time at a local mall; lunch on your own."
+        },
+        {
+          "time": "3:30 PM",
+          "activity": "Return border crossing assistance back into Nigeria."
+        }
+      ],
+      "included": [
+        "Border crossing guidance",
+        "Local guide familiar with the markets"
+      ],
+      "excluded": [
+        "Transport to Seme Border",
+        "Meals, shopping spend and border fees"
+      ]
+    }
+  ]
+}

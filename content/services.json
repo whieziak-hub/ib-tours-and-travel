@@ -1,0 +1,26 @@
+{
+  "title": "Every part of your trip, planned in one place",
+  "intro": "From choosing a tour to your hotel booking and airport pickup — our team manages it so you can focus on the trip itself.",
+  "items": [
+    {
+      "title": "Hotel Reservations",
+      "text": "Vetted hotels and resorts at negotiated rates, from budget stays to 5-star getaways.",
+      "icon": "hotel"
+    },
+    {
+      "title": "Tour Packages",
+      "text": "Guided day trips and multi-day tours across Nigeria and nearby West African destinations.",
+      "icon": "tour"
+    },
+    {
+      "title": "Corporate & Group Travel",
+      "text": "Retreats, conferences and school trips planned for groups of any size, with one point of contact.",
+      "icon": "group"
+    },
+    {
+      "title": "Airport Pickup & Transfers",
+      "text": "Reliable, on-time transport from Murtala Muhammed Airport to your hotel and back.",
+      "icon": "car"
+    }
+  ]
+}
