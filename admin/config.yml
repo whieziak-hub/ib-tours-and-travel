@@ -1,4 +1,132 @@
+backend:
+  name: github
+  repo: whieziak-hub/ib-tours-and-travel
+  branch: main
 
+site_url: https://ibtoursandtravel.netlify.app
+display_url: https://ibtoursandtravel.netlify.app
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "pages"
+    label: "Website Content"
+    files:
+      - name: "settings"
+        label: "Site Settings & About"
+        file: "content/settings.json"
+        format: "json"
+        fields:
+          - { label: "Business Name", name: "business_name", widget: "string" }
+          - { label: "Legal Name", name: "legal_name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string", required: false }
+          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
+          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+          - { label: "Area", name: "area", widget: "string", required: false }
+          - { label: "Opening Hours", name: "hours", widget: "string", required: false }
+          - { label: "Phone", name: "phone", widget: "string", required: false }
+          - { label: "Second Phone", name: "phone2", widget: "string", required: false }
+          - { label: "WhatsApp Number (international format)", name: "whatsapp", widget: "string", required: false }
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Address", name: "address", widget: "text", required: false }
+          - label: "About Us"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Image Alt Text", name: "image_alt", widget: "string", required: false }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Description", name: "text", widget: "text" }
+              - label: "Statistics"
+                name: "stats"
+                widget: "list"
+                fields:
+                  - { label: "Value", name: "value", widget: "string" }
+                  - { label: "Label", name: "label", widget: "string" }
+          - { label: "Social Intro", name: "social_intro", widget: "text", required: false }
+          - label: "Social Links"
+            name: "socials"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Platform", name: "platform", widget: "select", options: ["instagram", "facebook", "x", "tiktok", "youtube"] }
+              - { label: "Handle", name: "handle", widget: "string", required: false }
+              - { label: "URL", name: "url", widget: "string" }
+          - { label: "Footer Text", name: "footer_text", widget: "text", required: false }
+
+      - name: "hero"
+        label: "Homepage Hero Slides"
+        file: "content/hero.json"
+        format: "json"
+        fields:
+          - { label: "Button Label", name: "button_label", widget: "string" }
+          - { label: "Button Link", name: "button_link", widget: "string" }
+          - { label: "Trust Line", name: "trust_line", widget: "string", required: false }
+          - label: "Slides"
+            name: "slides"
+            widget: "list"
+            fields:
+              - { label: "Background Image", name: "image", widget: "image" }
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+
+      - name: "packages"
+        label: "Tour Packages"
+        file: "content/packages.json"
+        format: "json"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - { label: "Default Filter", name: "default_filter", widget: "string", required: false }
+          - label: "Packages"
+            name: "packages"
+            widget: "list"
+            fields:
+              - { label: "Package Name", name: "name", widget: "string" }
+              - { label: "Region", name: "region", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Emoji", name: "emoji", widget: "string", required: false }
+              - { label: "Sample Package", name: "sample", widget: "boolean", default: false }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "Adult Price (NGN)", name: "price", widget: "number", value_type: "int" }
+              - { label: "Child Price (NGN)", name: "child_price", widget: "number", value_type: "int", required: false }
+              - { label: "Duration", name: "duration", widget: "string" }
+              - { label: "Group", name: "group", widget: "string" }
+              - { label: "Meeting Point", name: "meeting_point", widget: "string" }
+              - label: "Itinerary"
+                name: "itinerary"
+                widget: "list"
+                fields:
+                  - { label: "Time", name: "time", widget: "string" }
+                  - { label: "Activity", name: "activity", widget: "text" }
+              - { label: "What's Included", name: "included", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+              - { label: "What's Excluded", name: "excluded", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+
+      - name: "services"
+        label: "Services"
+        file: "content/services.json"
+        format: "json"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - label: "Service Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "text", widget: "text" }
+              - { label: "Icon", name: "icon", widget: "string", required: false }
+
+      - name: "gallery"
+        label: "Photo & Video Gallery"
+        file: "content/gallery.json"
+        format: "json"
+        fields:
+          - { label: "Gallery Title", name: "title", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text", required: false }
+          - { label: "Homepage Preview Count", name: "preview_count", widget: "number", value_type: "int", default: 4 }
           - label: "Gallery Media"
             name: "items"
             widget: "list"
@@ -11,13 +139,11 @@
                   - { label: "Photo", value: "image" }
                   - { label: "Video", value: "video" }
                 default: "image"
-
               - label: "Upload Photo"
                 name: "image"
                 widget: "image"
                 required: false
                 condition: { field: "media_type", value: "image" }
-
               - label: "Upload Video"
                 name: "video"
                 widget: "file"
@@ -25,6 +151,38 @@
                 media_folder: "images/videos"
                 public_folder: "/images/videos"
                 condition: { field: "media_type", value: "video" }
-
               - { label: "Video Thumbnail", name: "poster", widget: "image", required: false }
               - { label: "Caption", name: "caption", widget: "string" }
+
+      - name: "reviews"
+        label: "Traveller Reviews"
+        file: "content/reviews.json"
+        format: "json"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - label: "Reviews"
+            name: "reviews"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Rating", name: "rating", widget: "number", value_type: "int", min: 1, max: 5 }
+              - { label: "Sample Review", name: "sample", widget: "boolean", default: false }
+              - { label: "Review Text", name: "text", widget: "text" }
+
+  - name: "blog"
+    label: "Blog Articles"
+    label_singular: "Article"
+    folder: "content/blog"
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publication Date", name: "date", widget: "datetime" }
+      - { label: "Author", name: "author", widget: "string", required: false }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Article Body", name: "body", widget: "markdown" }
