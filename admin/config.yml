@@ -1,0 +1,242 @@
+# Decap CMS configuration for IB Tours and Travels
+# STEP 1: change `repo` below to your own GitHub "username/repository".
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/ib-tours-site
+  branch: main
+
+# Only used when you test on your own computer (npx decap-server). Ignored on the live site.
+local_backend: true
+
+media_folder: images/uploads
+public_folder: /images/uploads
+publish_mode: simple
+site_url: https://YOUR-SITE.netlify.app
+logo_url: /images/logo.png
+locale: en
+
+collections:
+  # ------------------------------------------------------------ HERO
+  - name: hero
+    label: Hero section
+    description: The big slider at the top of the homepage.
+    files:
+      - name: hero
+        label: Hero slider
+        file: content/hero.json
+        fields:
+          - label: Button text
+            name: button_label
+            widget: string
+            default: Enquire Now
+          - label: Button link
+            name: button_link
+            widget: string
+            default: "#contact"
+            hint: "#contact scrolls to the contact form. You can also paste a full web link."
+          - label: Line under the button
+            name: trust_line
+            widget: string
+            required: false
+            hint: Leave empty to hide it. Only write figures that are true.
+          - label: Slides
+            name: slides
+            widget: list
+            min: 1
+            max: 5
+            summary: "{{fields.heading}}"
+            hint: 2 or 3 slides work best. Use wide landscape photos, at least 1600 pixels across.
+            fields:
+              - { label: Background photo, name: image, widget: image, required: false }
+              - { label: Small line above the heading, name: eyebrow, widget: string, required: false }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+
+  # ------------------------------------------------------------ TOUR PACKAGES (cards)
+  - name: packages
+    label: Tour packages (cards)
+    description: Each package is a card on the homepage and has its own detail page.
+    files:
+      - name: packages
+        label: Tour packages
+        file: content/packages.json
+        fields:
+          - { label: Section heading, name: title, widget: string, default: Tour packages }
+          - { label: Section intro, name: intro, widget: text, required: false }
+          - label: Show this group first
+            name: default_filter
+            widget: string
+            required: false
+            hint: Type a place name exactly as used in a package's "Place", for example Badagry. Leave empty to show all.
+          - label: Packages
+            name: packages
+            widget: list
+            summary: "{{fields.name}} — {{fields.region}}"
+            fields:
+              - { label: Package name, name: name, widget: string }
+              - { label: Place (used for the filter buttons), name: region, widget: string, hint: "Example: Badagry or Cotonou" }
+              - { label: Card photo, name: image, widget: image, required: false, hint: "Without a photo, the card shows the emoji below." }
+              - { label: Emoji (shown when there is no photo), name: emoji, widget: string, required: false, default: "🧳" }
+              - { label: Short description, name: summary, widget: text }
+              - { label: Price per adult (₦, numbers only), name: price, widget: number, value_type: int, min: 0 }
+              - { label: Price per child (₦, optional), name: child_price, widget: number, value_type: int, min: 0, required: false }
+              - { label: Example price, name: sample, widget: boolean, default: false, hint: "Turn on to show an 'Example price' label until you confirm the real price." }
+              - { label: Duration, name: duration, widget: string, required: false }
+              - { label: Who it is for, name: group, widget: string, required: false }
+              - { label: Meeting point, name: meeting_point, widget: string, required: false }
+              - label: Itinerary
+                name: itinerary
+                widget: list
+                required: false
+                summary: "{{fields.time}} {{fields.activity}}"
+                fields:
+                  - { label: Time, name: time, widget: string }
+                  - { label: What happens, name: activity, widget: text }
+              - { label: What is included, name: included, widget: list, required: false, field: { label: Item, name: item, widget: string } }
+              - { label: What is not included, name: excluded, widget: list, required: false, field: { label: Item, name: item, widget: string } }
+
+  # ------------------------------------------------------------ GALLERY
+  - name: gallery
+    label: Gallery
+    description: Photos for the "Traveller's experience" section and the full gallery page.
+    files:
+      - name: gallery
+        label: Gallery
+        file: content/gallery.json
+        fields:
+          - { label: Section heading, name: title, widget: string, default: Moments from the road }
+          - { label: Short intro, name: intro, widget: text, required: false }
+          - { label: How many photos show on the homepage, name: preview_count, widget: number, value_type: int, min: 1, max: 12, default: 4 }
+          - label: Photos
+            name: items
+            widget: list
+            summary: "{{fields.caption}}"
+            hint: The first photos appear on the homepage. Drag to reorder.
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Caption, name: caption, widget: string, required: false }
+
+  # ------------------------------------------------------------ SERVICES (cards)
+  - name: services
+    label: Services (cards)
+    files:
+      - name: services
+        label: Services
+        file: content/services.json
+        fields:
+          - { label: Section heading, name: title, widget: string }
+          - { label: Section intro, name: intro, widget: text, required: false }
+          - label: Cards
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: text, widget: text }
+              - label: Icon
+                name: icon
+                widget: select
+                default: tour
+                options:
+                  - { label: Hotel, value: hotel }
+                  - { label: Tour / landmark, value: tour }
+                  - { label: Group of people, value: group }
+                  - { label: Car / transport, value: car }
+                  - { label: Star, value: star }
+                  - { label: Map pin, value: pin }
+
+  # ------------------------------------------------------------ REVIEWS
+  - name: reviews
+    label: Reviews
+    files:
+      - name: reviews
+        label: Customer reviews
+        file: content/reviews.json
+        fields:
+          - { label: Section heading, name: title, widget: string }
+          - label: Reviews
+            name: reviews
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Customer name, name: name, widget: string }
+              - { label: Review, name: text, widget: text }
+              - { label: Stars (1 to 5), name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { label: Sample review, name: sample, widget: boolean, default: false, hint: "Turn on while the review is a placeholder. Turn off only for real customer reviews." }
+
+  # ------------------------------------------------------------ BLOG
+  - name: blog
+    label: Blog articles
+    folder: content/blog
+    create: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false }
+      - { label: Cover photo, name: image, widget: image, required: false }
+      - { label: Summary (shown on cards and in Google), name: summary, widget: text }
+      - { label: Author, name: author, widget: string, required: false }
+      - { label: Article, name: body, widget: markdown }
+
+  # ------------------------------------------------------------ SETTINGS
+  - name: settings
+    label: Site settings
+    description: Contact details, about card, social links and footer.
+    files:
+      - name: settings
+        label: Site settings
+        file: content/settings.json
+        fields:
+          - { label: Business name, name: business_name, widget: string }
+          - { label: Legal name (for the copyright line), name: legal_name, widget: string, required: false }
+          - { label: Tagline under the logo, name: tagline, widget: string, required: false }
+          - { label: Search result title (Google), name: seo_title, widget: string }
+          - { label: Search result description (Google), name: seo_description, widget: text }
+          - { label: Area (top bar), name: area, widget: string, hint: "Example: Ajido, Badagry, Lagos" }
+          - { label: Opening hours, name: hours, widget: string }
+          - { label: Phone shown on the site, name: phone, widget: string }
+          - { label: Second phone (optional), name: phone2, widget: string, required: false }
+          - { label: "WhatsApp number (digits only, with country code)", name: whatsapp, widget: string, hint: "Example: 2348140319749. All Book / WhatsApp buttons use this number." }
+          - { label: Email, name: email, widget: string }
+          - { label: Office address, name: address, widget: string }
+          - label: About card (in the hero)
+            name: about
+            widget: object
+            fields:
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Photo description (for screen readers), name: image_alt, widget: string, required: false }
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Figures
+                name: stats
+                widget: list
+                required: false
+                max: 4
+                summary: "{{fields.value}} {{fields.label}}"
+                fields:
+                  - { label: Figure, name: value, widget: string, hint: "Example: 8+" }
+                  - { label: Label, name: label, widget: string, hint: "Example: Years in business" }
+          - { label: Text above the social links, name: social_intro, widget: string, required: false }
+          - label: Social media
+            name: socials
+            widget: list
+            summary: "{{fields.platform}} {{fields.handle}}"
+            fields:
+              - label: Platform
+                name: platform
+                widget: select
+                options:
+                  - { label: Instagram, value: instagram }
+                  - { label: Facebook, value: facebook }
+                  - { label: X (Twitter), value: x }
+                  - { label: TikTok, value: tiktok }
+                  - { label: YouTube, value: youtube }
+              - { label: Handle or page name, name: handle, widget: string }
+              - { label: Full link, name: url, widget: string, hint: "Example: https://instagram.com/yourname" }
+          - { label: Footer text, name: footer_text, widget: text, required: false }
