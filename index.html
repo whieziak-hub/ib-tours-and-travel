@@ -207,7 +207,8 @@ nav.mainnav{display:none}
 .gal-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:24px}
 @media(min-width:700px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
 .gal-item{border-radius:14px;overflow:hidden;aspect-ratio:1/1;position:relative;background:var(--navy)}
-.gal-item img{width:100%;height:100%;object-fit:cover}
+.gal-item img,.gal-item video{width:100%;height:100%;object-fit:cover;display:block}
+.gal-item video{background:#000}
 .gal-item .fill{width:100%;height:100%;display:grid;place-items:center;font-size:2.2rem;color:rgba(255,255,255,.85)}
 .gal-tag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;padding:3px 8px;border-radius:999px}
 
@@ -650,9 +651,20 @@ if(location.hash.startsWith('#tour-')) openDetail(location.hash.replace('#tour-'
 /* ---------- about: real founder photo, real stats are placeholders flagged in chat, not in UI (kept consistent with brief's own numbers) ---------- */
 
 /* ---------- gallery ---------- */
-const GAL=((GALC&&GALC.items)||[]).map(x=>({img:x.image||'',tag:x.caption||''}));
+const GAL=((GALC&&GALC.items)||[]).map(x=>({
+  type:x.media_type==='video'||x.video?'video':'image',
+  img:x.image||'',
+  video:x.video||'',
+  poster:x.poster||'',
+  tag:x.caption||''
+}));
 if(GALC){$('#galTitleH').textContent=GALC.title||'Gallery';$('#galIntro').textContent=GALC.intro||'';}
-function galHTML(list){return list.map(g=>'<div class="gal-item"><img src="'+esc(g.img)+'" alt="'+esc(g.tag)+'" loading="lazy">'+(g.tag?'<span class="gal-tag">'+esc(g.tag)+'</span>':'')+'</div>').join('');}
+function galHTML(list){return list.map(g=>{
+  const media=g.type==='video'
+    ? '<video controls playsinline preload="metadata"'+(g.poster?' poster="'+esc(g.poster)+'"':'')+' aria-label="'+esc(g.tag||'Tour video')+'"><source src="'+esc(g.video)+'"></video>'
+    : '<img src="'+esc(g.img)+'" alt="'+esc(g.tag)+'" loading="lazy">';
+  return '<div class="gal-item">'+media+(g.tag?'<span class="gal-tag">'+esc(g.tag)+'</span>':'')+'</div>';
+}).join('');}
 $('#galGrid').innerHTML = galHTML(GAL.slice(0,(GALC&&Number(GALC.preview_count))||4));
 $('#galGridAll').innerHTML = galHTML(GAL);
 const galOv=$('#galOverlay');
