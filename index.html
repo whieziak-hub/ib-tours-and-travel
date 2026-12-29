@@ -349,7 +349,7 @@ textarea.field{padding:12px 14px;min-height:92px;resize:vertical}
         <p class="sub">For 8+ years, we've welcomed groups of every size — meetings, executive retreats, family reunions, destination weddings, school tours and luxury getaways. We handle tours, hotel reservations, meals and transport for you.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-orange" id="heroBtn" href="#contact">Enquire Now</a>
+        <a class="btn btn-orange" id="heroBtn" href="https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour" target="_blank" rel="noopener">Enquire Now</a>
       </div>
       <p class="trust" id="heroTrust">★★★★★ <b>4.9 Rated</b> &nbsp;|&nbsp; <b>5,000+</b> Happy Travellers &nbsp;|&nbsp; 24/7 WhatsApp Support</p>
     </div>
@@ -692,7 +692,8 @@ const ICONS={
   facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>',
   x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>',
   tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg>',
-  youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a3 3 0 013-3h12a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3z"/><path d="M10 9l5 3-5 3z"/></svg>',\n  whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1120.5 11.5z"/><path d="M8.5 8.2c.2-.4.5-.4.8-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .6.4.7 1.1 1.4 1.8 1.8.3.2.4.2.6 0l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.1.7-1.8.6-1-.1-2.3-.7-3.5-1.8-1.4-1.2-2.3-2.8-2.5-3.8-.2-.8.1-1.5.5-2z"/></svg>'
+  youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a3 3 0 013-3h12a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3z"/><path d="M10 9l5 3-5 3z"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1120.5 11.5z"/><path d="M8.5 8.2c.2-.4.5-.4.8-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .6.4.7 1.1 1.4 1.8 1.8.3.2.4.2.6 0l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.1.7-1.8.6-1-.1-2.3-.7-3.5-1.8-1.4-1.2-2.3-2.8-2.5-3.8-.2-.8.1-1.5.5-2z"/></svg>'
 };
 $('#socGrid').innerHTML = SOCIALS.map(s=>
   '<a class="soc" href="'+esc(s.href)+'" target="_blank" rel="noopener">'+(ICONS[s.key]||'')+esc(s.label)+'<small>'+esc(s.handle)+'</small></a>'
