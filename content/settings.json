@@ -30,29 +30,29 @@
   "social_intro": "Trip photos, new packages and traveller stories, posted weekly.",
   "socials": [
     {
-      "platform": "instagram",
-      "handle": "@ibrahimakerele716",
-      "url": "https://instagram.com/ibrahimakerele716"
-    },
-    {
-      "platform": "instagram",
-      "handle": "@akerelegibson",
-      "url": "https://instagram.com/akerelegibson"
+      "platform": "tiktok",
+      "handle": "@ibtours0",
+      "url": "https://www.tiktok.com/@ibtours0"
     },
     {
       "platform": "facebook",
-      "handle": "IB Tours and Travels",
-      "url": "https://facebook.com/ibtoursandtravels"
+      "handle": "IB Tours",
+      "url": "https://www.facebook.com/IBTours"
+    },
+    {
+      "platform": "instagram",
+      "handle": "@ibrahim.akerele.716",
+      "url": "https://www.instagram.com/ibrahim.akerele.716"
     },
     {
       "platform": "x",
-      "handle": "@ibtoursandtravels",
-      "url": "https://x.com/ibtoursandtravels"
+      "handle": "@akereleGib13186",
+      "url": "https://x.com/akereleGib13186"
     },
     {
-      "platform": "tiktok",
-      "handle": "@ibtoursandtravels",
-      "url": "https://tiktok.com/@ibtoursandtravels"
+      "platform": "whatsapp",
+      "handle": "Chat with IB Tours",
+      "url": "https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour"
     }
   ],
   "footer_text": "Guided tours and hotel reservations — planned end to end for individuals, couples and groups across Nigeria and beyond."
