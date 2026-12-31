@@ -325,7 +325,7 @@ textarea.field{padding:12px 14px;min-height:92px;resize:vertical}
       <a href="#gallery">Gallery</a><a href="#services">Services</a><a href="/blog/" data-blog hidden>Blog</a><a href="#about">About Us</a><a href="#contact">Contact Us</a>
     </nav>
     <div class="hdr-cta">
-      <a class="btn btn-orange btn-sm" href="https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour" target="_blank" rel="noopener">Enquire Now</a>
+      <a class="btn btn-orange btn-sm" id="headerEnquireBtn" href="https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour" target="_blank" rel="noopener">Enquire Now</a>
       <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
@@ -742,6 +742,17 @@ if(POSTS.length){
     '<div class="bbody"><time datetime="'+esc(p.date)+'">'+esc(fmt(p.date))+'</time><h3><a class="stretch" href="/blog/'+esc(p.slug)+'/">'+esc(p.title)+'</a></h3><p>'+esc(p.summary||'')+'</p></div></article>').join('');
 }
 
+/* ---------- header Enquire Now -> WhatsApp ---------- */
+const headerEnquireBtn=$('#headerEnquireBtn');
+if(headerEnquireBtn){
+  headerEnquireBtn.href='https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour';
+  headerEnquireBtn.target='_blank';
+  headerEnquireBtn.rel='noopener noreferrer';
+  headerEnquireBtn.addEventListener('click',e=>{
+    e.preventDefault();
+    window.open('https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour','_blank','noopener,noreferrer');
+  });
+}
 /* ---------- enquiry form -> WhatsApp ---------- */
 $('#enquiryForm').addEventListener('submit', e=>{
   e.preventDefault();
