@@ -742,17 +742,17 @@ if(POSTS.length){
     '<div class="bbody"><time datetime="'+esc(p.date)+'">'+esc(fmt(p.date))+'</time><h3><a class="stretch" href="/blog/'+esc(p.slug)+'/">'+esc(p.title)+'</a></h3><p>'+esc(p.summary||'')+'</p></div></article>').join('');
 }
 
-/* ---------- header Enquire Now -> WhatsApp ---------- */
-const headerEnquireBtn=$('#headerEnquireBtn');
-if(headerEnquireBtn){
-  headerEnquireBtn.href='https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour';
-  headerEnquireBtn.target='_blank';
-  headerEnquireBtn.rel='noopener noreferrer';
-  headerEnquireBtn.addEventListener('click',e=>{
-    e.preventDefault();
-    window.open('https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour','_blank','noopener,noreferrer');
-  });
-}
+/* ---------- Enquire Now + floating chat -> WhatsApp ----------
+   Keep these as ordinary links: no scripted scrolling or click interception. */
+const DIRECT_WA='https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour';
+['#headerEnquireBtn','#chatFab'].forEach(selector=>{
+  const link=$(selector);
+  if(link){
+    link.href=DIRECT_WA;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+  }
+});
 /* ---------- enquiry form -> WhatsApp ---------- */
 $('#enquiryForm').addEventListener('submit', e=>{
   e.preventDefault();
