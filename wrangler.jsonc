@@ -1,1 +1,10 @@
 
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "ib-tours-and-travel",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist"
+  }
+}
+
