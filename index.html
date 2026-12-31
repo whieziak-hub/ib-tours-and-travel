@@ -528,7 +528,9 @@ const HERO=SLIDES.map(x=>({eyebrow:x.eyebrow||'',h:x.heading||'',sub:x.text||''}
 $('#heroSlides').innerHTML=SLIDES.map((x,i)=>'<div class="hslide'+(i===0?' on':'')+'" data-i="'+i+'"><div class="bgart"'+(x.image?' style="background-image:url(\''+esc(imgUrl(x.image))+'\')"':'')+'></div><div class="overlay"></div></div>').join('');
 if(HEROC){
   $('#heroBtn').textContent=HEROC.button_label||'Enquire Now';
-  $('#heroBtn').setAttribute('href',HEROC.button_link||'#contact');
+  $('#heroBtn').setAttribute('href','https://wa.me/2349052489946?text=Hello%20IB%20Tours%2C%20I%20want%20to%20enquire%20about%20a%20tour');
+  $('#heroBtn').setAttribute('target','_blank');
+  $('#heroBtn').setAttribute('rel','noopener noreferrer');
   const tl=$('#heroTrust'); if(HEROC.trust_line) tl.textContent=HEROC.trust_line; else tl.hidden=true;
 }
 if(SLIDES.length<2){$('#hPrev').hidden=true;$('#hNext').hidden=true;$('#hDots').hidden=true;}
